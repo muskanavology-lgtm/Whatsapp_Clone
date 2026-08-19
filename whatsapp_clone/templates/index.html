@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Clone</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="icon" href="https://static.whatsapp.net/rsrc.php/v3/yz/r/ujTY9i-9Ejr.png">
+</head>
+<body>
+
+<!-- ================= LOGIN SCREEN ================= -->
+<div id="login-screen" class="auth-container">
+    <div class="auth-box">
+        <h1>WhatsApp Clone</h1>
+        <p class="subtitle">Apne account mein login karein</p>
+        <div class="auth-error" id="login-error"></div>
+        <input type="text" id="login-username" placeholder="Username">
+        <input type="password" id="login-password" placeholder="Password">
+        <button onclick="handleLogin()">Login</button>
+        <div class="auth-switch">Account nahi hai? <a onclick="showScreen('register')">Register karein</a></div>
+    </div>
+</div>
+
+<!-- ================= REGISTER SCREEN ================= -->
+<div id="register-screen" class="auth-container hidden">
+    <div class="auth-box">
+        <h1>Account Banayein</h1>
+        <p class="subtitle">WhatsApp Clone join karein</p>
+        <div class="auth-error" id="register-error"></div>
+        <input type="text" id="reg-username" placeholder="Username">
+        <input type="text" id="reg-phone" placeholder="Phone Number">
+        <input type="password" id="reg-password" placeholder="Password (min 4 characters)">
+        <button onclick="handleRegister()">Register</button>
+        <div class="auth-switch">Pehle se account hai? <a onclick="showScreen('login')">Login karein</a></div>
+    </div>
+</div>
+
+<!-- ================= MAIN APP ================= -->
+<div id="app-screen" class="app-container hidden">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="my-profile">
+                <div class="avatar" id="my-avatar"></div>
+                <strong id="my-username"></strong>
+            </div>
+            <div class="header-icons">
+                <button class="icon-btn" title="Logout" onclick="handleLogout()">⏻</button>
+            </div>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search or start new chat" oninput="filterChats()">
+        </div>
+        <div class="chat-list" id="chat-list"></div>
+    </div>
+
+    <!-- CHAT AREA -->
+    <div class="chat-area" id="chat-area">
+        <div class="chat-placeholder" id="chat-placeholder">
+            <div style="font-size:80px;">💬</div>
+            <h2>WhatsApp Clone</h2>
+            <p>Chat shuru karne ke liye left side se kisi contact ko select karein.</p>
+        </div>
+
+        <div id="chat-window" class="hidden" style="display:flex; flex-direction:column; height:100%;">
+            <div class="chat-header">
+                <div class="avatar" id="chat-avatar"></div>
+                <div class="chat-header-info">
+                    <div class="chat-header-name" id="chat-name"></div>
+                    <div class="chat-header-status" id="chat-status">offline</div>
+                </div>
+            </div>
+
+            <div class="messages-container" id="messages-container"></div>
+            <div class="typing-indicator" id="typing-indicator"></div>
+
+            <div class="chat-input-area">
+                <input type="text" id="message-input" placeholder="Type a message" onkeypress="handleTyping(event)">
+                <button class="send-btn" onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
